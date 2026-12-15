@@ -1,0 +1,17 @@
+{
+  "name": "phantom-contextguard-forge",
+  "version": "1.0.0",
+  "description": "PHANToM ContextGuard: Context-Aware Engineering Triage & Release Gate for Atlassian Forge, Rovo & MCP (Codegeist 2026)",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test tests/contextguard.test.cjs"
+  },
+  "dependencies": {
+    "@forge/api": "^5.0.0",
+    "@forge/bridge": "^7.5.0",
+    "@forge/resolver": "^1.6.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

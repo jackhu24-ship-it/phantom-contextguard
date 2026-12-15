@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PHANToMContextGuardAuditReport",
+  "type": "object",
+  "required": [
+    "issueKey",
+    "contextCompleteness",
+    "readinessScore",
+    "riskScore",
+    "presentSections",
+    "missingSections",
+    "riskFlags",
+    "releaseGatePassed",
+    "verdict",
+    "recommendations"
+  ],
+  "properties": {
+    "issueKey": { "type": "string" },
+    "summary": { "type": "string" },
+    "status": { "type": "string" },
+    "priority": { "type": "string" },
+    "labels": { "type": "array", "items": { "type": "string" } },
+    "contextCompleteness": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "readinessScore": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "riskScore": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "presentSections": { "type": "array", "items": { "type": "string" } },
+    "missingSections": { "type": "array", "items": { "type": "string" } },
+    "riskFlags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "weight"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "weight": { "type": "integer" }
+        }
+      }
+    },
+    "releaseGatePassed": { "type": "boolean" },
+    "verdict": { "type": "string", "enum": ["PASS", "NEEDS_CONTEXT"] },
+    "recommendations": { "type": "array", "items": { "type": "string" } }
+  }
+}

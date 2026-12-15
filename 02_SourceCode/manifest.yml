@@ -1,0 +1,78 @@
+modules:
+  jira:issuePanel:
+    - key: phantom-contextguard-panel
+      resource: main
+      resolver:
+        function: resolver
+      viewportSize: medium
+      title: PHANToM ContextGuard
+      icon: https://developer.atlassian.com/platform/forge/images/issue-panel-icon.svg
+  rovo:agent:
+    - key: phantom-contextguard-agent
+      name: PHANToM ContextGuard Agent
+      description: >-
+        Autonomous context-aware engineering triage, risk scoring, and
+        deterministic verification agent for Jira and Confluence.
+      prompt: |
+        You are PHANToM ContextGuard, an engineering context intelligence agent.
+        When analyzing a Jira issue or pull request context, invoke your actions
+        to compute deterministic risk scores, detect missing acceptance criteria,
+        and verify compliance invariants before deployment.
+      conversationStarters:
+        - Audit this Jira issue for missing context and deployment risks
+        - Generate a deterministic release readiness checklist
+      actions:
+        - analyze-issue-context
+        - verify-release-gate
+  rovo:mcp:
+    - key: phantom-contextguard-mcp
+      name: PHANToM ContextGuard MCP
+      tools:
+        - analyze-issue-context
+        - verify-release-gate
+  action:
+    - key: analyze-issue-context
+      name: Analyze Issue Context
+      function: analyzeIssueContext
+      actionVerb: GET
+      description: >-
+        Evaluates a Jira issue's description, acceptance criteria, and linked
+        context to return a deterministic readiness score and risk flags.
+      inputs:
+        issueKey:
+          title: Issue Key
+          type: string
+          required: true
+          description: The Jira issue key (e.g., PROJ-123).
+    - key: verify-release-gate
+      name: Verify Release Gate
+      function: verifyReleaseGate
+      actionVerb: GET
+      description: >-
+        Checks whether an issue passes deterministic pre-release gates
+        (acceptance criteria, test evidence, rollback plan).
+      inputs:
+        issueKey:
+          title: Issue Key
+          type: string
+          required: true
+          description: The Jira issue key to verify.
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: analyzeIssueContext
+      handler: index.analyzeIssueContext
+    - key: verifyReleaseGate
+      handler: index.verifyReleaseGate
+resources:
+  - key: main
+    path: static/hello-world/build
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:confluence-content.summary
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/a42d0602-1073-48f2-b6b0-05b811979f67
