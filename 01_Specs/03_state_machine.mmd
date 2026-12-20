@@ -1,0 +1,14 @@
+stateDiagram-v2
+    [*] --> AwaitingIssue
+    AwaitingIssue --> Auditing: Panel opened / Re-run Audit
+    Auditing --> NeedsContext: missing sections > 0
+    Auditing --> ReleaseReady: 4/4 sections present
+    NeedsContext --> Auditing: Engineer edits description
+    ReleaseReady --> Auditing: Description changed
+    NeedsContext --> RiskFlagged: weighted risk detected
+    ReleaseReady --> RiskFlagged: HIGH_RISK_* detected
+    RiskFlagged --> Auditing: Security review / edit
+    ReleaseReady --> [*]: Ship with confidence
+    NeedsContext: verdict = NEEDS_CONTEXT
+    ReleaseReady: verdict = PASS
+    RiskFlagged: verdict stays PASS with advisory flag

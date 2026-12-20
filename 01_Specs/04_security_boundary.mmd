@@ -1,0 +1,21 @@
+flowchart LR
+    subgraph Tenant["Jira Cloud Tenant (jackhu24.atlassian.net)"]
+        U["Authenticated User"] --> PJ["Issue Panel / Rovo / MCP"]
+    end
+    subgraph Forge["Atlassian Forge Boundary (Runs on Atlassian)"]
+        PJ --> RS["Forge Resolver + Agent Tools"]
+        RS --> JA["@forge/api Jira Client"]
+        RS --> AN["Deterministic Analyzer"]
+        AN --> SC["Schema Validation (report contract)"]
+        SC --> RS
+    end
+    subgraph Scopes["Least-Privilege Scopes"]
+        S1["read:jira-work"]
+        S2["write:jira-work"]
+        S3["read:confluence-content.summary"]
+    end
+    JA --> S1
+    RS --> S2
+    RS --> S3
+    X["External Internet"] -.->|"BLOCKED: no permissions.external, zero egress"| Forge
+    PII["Personal Data Store"] -.->|"BLOCKED: stateless, zero PII storage"| Forge

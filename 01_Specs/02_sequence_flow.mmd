@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    participant U as Engineer
+    participant P as Issue Panel (Custom UI)
+    participant R as Forge Resolver
+    participant J as Jira REST API
+    participant A as Analyzer (pure)
+    U->>P: Open Jira issue
+    P->>R: invoke getIssueContextAudit(issueKey)
+    R->>J: GET issue fields (description, labels, priority, status)
+    J-->>R: ADF JSON payload
+    R->>A: analyzeIssuePayload(issue)
+    A->>A: extractPlainText (recursive ADF flatten)
+    A->>A: audit 4 gate sections + weighted risk flags
+    A-->>R: AuditReport (schema-validated)
+    R-->>P: readinessScore, missingSections, riskFlags, verdict
+    P-->>U: Render BLOCKED / PASS badge + progress bars
+    U->>P: Edit description, click Re-run Audit
+    P->>R: invoke getIssueContextAudit(issueKey)
+    R->>A: analyzeIssuePayload(updated issue)
+    A-->>P: verdict flips to PASS when evidence complete

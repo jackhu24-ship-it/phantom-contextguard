@@ -1,0 +1,8 @@
+Resource / Risk,Defense Mechanism,Threshold,Verification,Status
+External egress,No permissions.external + zero outbound calls,0 external endpoints,manifest audit + source review,PASS
+Personal data,Stateless per-invocation evaluation / no persistence,0 records stored,Personal Data Declaration: No,PASS
+Jira scopes,Least-privilege declaration,3 scopes only,manifest.yml review (read/write jira-work + confluence summary read),PASS
+Audit latency,Pure-function analyzer (no LLM round-trip),< 1 ms per payload,10,000-iteration benchmark: 0.0034 ms average,PASS
+Untrusted input,Recursive ADF flatten + sparse-context guard,100% normalized,3/3 unit tests incl. sparse ticket case,PASS
+Runaway loop,Bounded single-pass ADF traversal,no unbounded recursion,code review + node --test,PASS
+Delivery gate,Gate-Before-Ship dual seal,all green,Codegeist 2026 gate suite,PASS

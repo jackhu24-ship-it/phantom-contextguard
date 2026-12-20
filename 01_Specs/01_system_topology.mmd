@@ -1,0 +1,11 @@
+flowchart TD
+    Eng["Engineer / Reviewer"] --> PJ["Jira Cloud Issue Panel (Custom UI)"]
+    PJ --> RS["Forge Resolver: getIssueContextAudit"]
+    RS --> JA["Jira REST API via @forge/api"]
+    JA --> AN["Deterministic Analyzer (src/analyzer.js)"]
+    AN --> RP["Typed Audit Report (JSON Schema 2020-12)"]
+    RP --> PJ
+    RV["Rovo Agent (rovo:agent)"] --> AN
+    MC["Atlassian MCP Server (rovo:mcp)"] --> AN
+    AN --> SG["Release Gate Verdict: PASS / NEEDS_CONTEXT"]
+    SG --> PJ

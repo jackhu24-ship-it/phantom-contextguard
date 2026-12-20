@@ -1,0 +1,8 @@
+Codegeist 2026 — Official Submitted Devpost URL
+Project: PHANToM ContextGuard
+Submitted URL: https://devpost.com/software/phantom-contextguard
+GitHub Repo: https://github.com/jackhu24-ship-it/phantom-contextguard
+YouTube Demo: https://youtu.be/xRD0Zv1FklQ
+Forge App ID: ari:cloud:ecosystem::app/a42d0602-1073-48f2-b6b0-05b811979f67
+Jira Cloud Site: https://jackhu24.atlassian.net
+Submitted At: 2026-12-15T11:06:20+08:00
