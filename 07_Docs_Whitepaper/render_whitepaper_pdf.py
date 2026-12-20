@@ -405,14 +405,186 @@ ILLUS_BODIES = {
 ILLUS_ORDER = ["shield", "pipeline", "surfaces", "hex", "gauge", "lock", "checks", "radar", "trophy", "road"]
 
 
+# --- Labeled vector illustrations (semantic override) ---
+def _t(x, y, s, size=13, fill="#94a3b8", anchor="middle", bold=False):
+    w = ' font-weight="bold"' if bold else ""
+    return (f'<text x="{x}" y="{y}" font-family="Arial, sans-serif" font-size="{size}"{w} '
+            f'fill="{fill}" text-anchor="{anchor}">{s}</text>')
+
+
+def _box(x, y, w, h, label, color="#00E5FF", sub=None):
+    s = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="#0a1424" '
+         f'stroke="{color}" stroke-width="2"/>')
+    s += _t(x + w // 2, y + h // 2 + (2 if sub else 5), label, 13, "#e2e8f0")
+    if sub:
+        s += _t(x + w // 2, y + h // 2 + 17, sub, 11, "#64748b")
+    return s
+
+
+def _arrow(x1, y1, x2, y2, color="#334155"):
+    return (f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{color}" stroke-width="2"/>'
+            f'<path d="M{x2} {y2} l-9 -4 v8 z" fill="{color}"/>')
+
+
+ILLUS_BODIES = {
+    "shield": (
+        '<path d="M480 34 L556 62 V122 Q556 170 480 186 Q404 170 404 122 V62 Z" fill="#0891b2" fill-opacity="0.08" stroke="url(#g1)" stroke-width="3"/>'
+        '<path d="M450 112 L473 135 L516 90" fill="none" stroke="#10B981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'
+        + _box(170, 84, 140, 48, "Jira Issue Panel")
+        + _box(650, 84, 140, 48, "Rovo / MCP")
+        + _arrow(310, 108, 400, 108)
+        + _arrow(560, 108, 650, 108)
+        + _t(480, 210, "Deterministic Release Gate", 14, "#00E5FF", "middle", True)
+    ),
+    "pipeline": (
+        _box(70, 62, 170, 50, "Acceptance", "#F87171")
+        + _box(290, 62, 170, 50, "Testing", "#F87171")
+        + _box(510, 62, 170, 50, "Rollback", "#10B981")
+        + _box(730, 62, 170, 50, "Scope", "#10B981")
+        + '<path d="M155 124 l14 14 M169 124 l-14 14" stroke="#F87171" stroke-width="3"/>'
+        + '<path d="M375 124 l14 14 M389 124 l-14 14" stroke="#F87171" stroke-width="3"/>'
+        + '<path d="M580 126 l10 10 l18 -22" fill="none" stroke="#10B981" stroke-width="4"/>'
+        + '<path d="M800 126 l10 10 l18 -22" fill="none" stroke="#10B981" stroke-width="4"/>'
+        + _t(480, 190, "Release without context = production incident", 14, "#F87171", "middle", True)
+    ),
+    "surfaces": (
+        _box(80, 66, 150, 52, "Jira Panel")
+        + _box(80, 132, 150, 52, "Rovo Agent")
+        + _box(260, 132, 150, 52, "MCP Server")
+        + _box(620, 88, 180, 76, "Analyzer", "#10B981", "pure functions")
+        + _arrow(230, 92, 620, 108)
+        + _arrow(230, 158, 620, 140)
+        + _arrow(410, 158, 620, 124)
+        + _t(480, 205, "One engine, three surfaces - same verdict", 13, "#94a3b8")
+    ),
+    "hex": (
+        '<rect x="270" y="30" width="420" height="150" rx="22" fill="none" stroke="url(#g1)" stroke-width="3" stroke-dasharray="10 6"/>'
+        + _box(300, 52, 150, 44, "Custom UI")
+        + _box(300, 118, 150, 44, "Resolver")
+        + _box(510, 52, 150, 44, "Jira API")
+        + _box(510, 118, 150, 44, "Analyzer", "#10B981")
+        + _arrow(450, 74, 510, 74)
+        + _arrow(375, 96, 375, 118)
+        + _arrow(450, 140, 510, 140)
+        + '<rect x="720" y="90" width="34" height="26" rx="4" fill="#FBBF24"/>'
+        + '<path d="M726 90 v-10 a11 11 0 0 1 22 0 v10" fill="none" stroke="#FBBF24" stroke-width="3"/>'
+        + _t(737, 140, "No egress", 12, "#FBBF24")
+        + _t(480, 205, "Forge boundary - everything stays inside Atlassian", 13, "#94a3b8")
+    ),
+    "gauge": (
+        '<path d="M300 160 A180 180 0 0 1 660 160" fill="none" stroke="#1e3a5f" stroke-width="10"/>'
+        '<path d="M300 160 A180 180 0 0 1 594 52" fill="none" stroke="url(#g1)" stroke-width="10" stroke-linecap="round"/>'
+        '<line x1="480" y1="160" x2="596" y2="70" stroke="#10B981" stroke-width="4"/>'
+        '<circle cx="480" cy="160" r="9" fill="#10B981"/>'
+        + _t(480, 190, "readinessScore 0-100", 14, "#00E5FF", "middle", True)
+        + "".join(
+            f'<rect x="{x}" y="26" width="{w}" height="26" rx="6" fill="#0a1424" stroke="{c}" stroke-width="1.5"/>'
+            + _t(x + w // 2, 44, lbl, 11, c)
+            for x, w, lbl, c in ((180, 90, "AUTH", "#F87171"), (290, 100, "SCHEMA", "#FBBF24"),
+                                (410, 110, "PAYMENT", "#F87171"), (540, 120, "BREAKING", "#FBBF24"))
+        )
+    ),
+    "lock": (
+        '<path d="M480 34 L556 62 V122 Q556 170 480 186 Q404 170 404 122 V62 Z" fill="#0891b2" fill-opacity="0.06" stroke="url(#g1)" stroke-width="3"/>'
+        '<rect x="452" y="104" width="56" height="44" rx="6" fill="#FBBF24"/>'
+        '<path d="M462 104 v-14 a18 18 0 0 1 36 0 v14" fill="none" stroke="#FBBF24" stroke-width="5"/>'
+        + _box(120, 40, 190, 42, "Runs on Atlassian", "#10B981")
+        + _box(120, 100, 190, 42, "Zero PII stored", "#10B981")
+        + _box(120, 160, 190, 42, "3 least scopes", "#10B981")
+        + _box(650, 100, 190, 42, "No external egress", "#F87171")
+        + _arrow(310, 61, 404, 90)
+        + _arrow(310, 121, 452, 121)
+        + _arrow(310, 181, 404, 152)
+        + _arrow(650, 121, 508, 121)
+    ),
+    "checks": (
+        "".join(
+            f'<rect x="{x}" y="{y}" width="150" height="52" rx="8" fill="#0a1424" stroke="#10B981" stroke-width="2"/>'
+            + f'<path d="M{x+50} {y+26} l10 10 l20 -22" fill="none" stroke="#10B981" stroke-width="4" stroke-linecap="round"/>'
+            for x in (80, 260, 440)
+            for y in (45, 115)
+        )
+        + '<circle cx="780" cy="95" r="42" fill="none" stroke="#00E5FF" stroke-width="3"/>'
+        + '<line x1="780" y1="95" x2="780" y2="68" stroke="#00E5FF" stroke-width="3"/>'
+        + '<line x1="780" y1="95" x2="800" y2="106" stroke="#10B981" stroke-width="3"/>'
+        + '<circle cx="780" cy="95" r="4" fill="#00E5FF"/>'
+        + _t(780, 160, "0.0034 ms", 14, "#00E5FF", "middle", True)
+        + _t(780, 182, "v2.3.0 live", 12, "#94a3b8")
+        + _t(240, 205, "3/3 unit tests PASS - deterministic, reproducible", 13, "#10B981", "middle", True)
+    ),
+    "radar": (
+        '<polygon points="480,30 556,85 527,175 433,175 404,85" fill="none" stroke="#1e3a5f" stroke-width="1.5"/>'
+        '<polygon points="480,58 528,93 510,151 450,151 432,93" fill="none" stroke="#1e3a5f" stroke-width="1.5"/>'
+        '<polygon points="480,86 500,101 493,127 467,127 460,101" fill="none" stroke="#1e3a5f" stroke-width="1.5"/>'
+        '<polygon points="480,40 540,90 500,160 445,150 420,80" fill="#00E5FF" fill-opacity="0.12" stroke="#00E5FF" stroke-width="2"/>'
+        + "".join(
+            f'<line x1="480" y1="110" x2="{x}" y2="{y}" stroke="#1e3a5f" stroke-width="1.5"/>'
+            for x, y in ((480, 30), (556, 85), (527, 175), (433, 175), (404, 85))
+        )
+        + "".join(
+            f'<circle cx="{x}" cy="{y}" r="4" fill="#10B981"/>'
+            for x, y in ((480, 40), (540, 90), (500, 160), (445, 150), (420, 80))
+        )
+        + _t(480, 15, "Implementation", 12, "#94a3b8")
+        + _t(575, 78, "Design", 12, "#94a3b8", "start")
+        + _t(540, 196, "Impact", 12, "#94a3b8")
+        + _t(420, 196, "Innovation", 12, "#94a3b8")
+        + _t(385, 78, "Presentation", 12, "#94a3b8", "end")
+    ),
+    "trophy": (
+        '<path d="M430 50 H530 V104 Q530 152 480 152 Q430 152 430 104 Z" fill="#FBBF24" fill-opacity="0.12" stroke="#FBBF24" stroke-width="3"/>'
+        '<path d="M430 66 H400 Q378 66 378 92 Q378 118 430 120" fill="none" stroke="#FBBF24" stroke-width="3"/>'
+        '<path d="M530 66 H560 Q582 66 582 92 Q582 118 530 120" fill="none" stroke="#FBBF24" stroke-width="3"/>'
+        '<rect x="466" y="152" width="28" height="26" fill="#FBBF24"/>'
+        '<rect x="436" y="178" width="88" height="12" rx="4" fill="#FBBF24"/>'
+        '<path d="M480 16 l6 12 l13 2 l-9 9 l2 13 l-12 -6 l-12 6 l2 -13 l-9 -9 l13 -2 z" fill="#00E5FF"/>'
+        + _box(90, 60, 220, 44, "Apps for Software Teams", "#00E5FF")
+        + _box(90, 120, 220, 44, "Best Agents (rovo)", "#10B981")
+        + _box(650, 60, 220, 44, "Best Atlassian MCP", "#10B981")
+        + _box(650, 120, 220, 44, "Marketplace (next)", "#FBBF24")
+    ),
+    "road": (
+        '<polyline points="100,170 300,140 500,118 700,80 860,48" fill="none" stroke="url(#g1)" stroke-width="3"/>'
+        + "".join(
+            f'<circle cx="{x}" cy="{y}" r="8" fill="#050912" stroke="#00E5FF" stroke-width="3"/>'
+            for x, y in ((100, 170), (300, 140), (500, 118), (700, 80), (860, 48))
+        )
+        + '<path d="M700 80 V36 L744 48 L700 60" fill="#10B981" fill-opacity="0.25" stroke="#10B981" stroke-width="2"/>'
+        + '<path d="M860 48 V10 L904 22 L860 34" fill="#00E5FF" fill-opacity="0.25" stroke="#00E5FF" stroke-width="2"/>'
+        + _t(100, 195, "now", 11, "#64748b")
+        + _t(300, 165, "Q1 PR/Confluence", 11, "#94a3b8")
+        + _t(500, 143, "Q2 Dashboards", 11, "#94a3b8")
+        + _t(700, 105, "Q3 Marketplace", 11, "#94a3b8")
+        + _t(905, 70, "Q4 Policy", 11, "#94a3b8", "end")
+    ),
+}
+
+
+ILLUS_CAPTIONS = {
+    "shield": "Figure 1 - One deterministic gate shared by Jira, Rovo and MCP.",
+    "pipeline": "Figure 2 - Missing release context is the incident precursor.",
+    "surfaces": "Figure 3 - One analyzer powers all three surfaces.",
+    "hex": "Figure 4 - Forge trust boundary: no egress, no PII storage.",
+    "gauge": "Figure 5 - Readiness scoring with weighted risk flags.",
+    "lock": "Figure 6 - Runs on Atlassian: zero egress, zero PII, 3 least scopes.",
+    "checks": "Figure 7 - 3/3 tests pass; 0.0034 ms per audit; v2.3.0 live.",
+    "radar": "Figure 8 - Coverage across the five judging criteria.",
+    "trophy": "Figure 9 - Category and bonus prize targets.",
+    "road": "Figure 10 - Roadmap from release gate to marketplace.",
+}
+
+
 def illustration(kind):
     return (
-        '<div class="illus"><svg viewBox="0 0 960 220" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">'
+        '<div class="illus">'
+        '<svg viewBox="0 0 960 220" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">'
         f'<rect width="960" height="220" rx="14" fill="#050912"/>'
         + _grid()
         + _defs()
         + ILLUS_BODIES[kind]
-        + "</svg></div>"
+        + "</svg>"
+        f'<div class="illus-cap">{ILLUS_CAPTIONS[kind]}</div>'
+        "</div>"
     )
 
 
@@ -422,7 +594,9 @@ def with_illustrations(pages):
         kind = ILLUS_ORDER[i % len(ILLUS_ORDER)]
         pngs = sorted((BASE / "assets").glob(f"illus_p{i + 1:02d}_*.png"))
         if pngs:
-            block = f'<div class="illus"><img src="{pngs[-1].as_uri()}" alt=""/></div>'
+            block = (f'<div class="illus"><img class="illus-bg" src="{pngs[-1].as_uri()}" alt=""/>'
+                     + illustration(kind).replace('<div class="illus">', "", 1).rsplit("</div>", 1)[0]
+                     + "</div>")
         else:
             block = illustration(kind)
         out.append(page.replace('<div class="footer">', block + '<div class="footer">', 1))
@@ -455,8 +629,12 @@ CSS = """
   .callout.big { font-size: 11pt; padding: 14px 16px; margin-top: 26px; }
   .cover { padding-top: 16mm; }
   .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 6px; }
-  .illus { position: absolute; bottom: 15mm; left: 16mm; right: 16mm; height: 50mm; }
-  .illus svg, .illus img { width: 100%; height: 100%; object-fit: contain; border-radius: 14px; }  .col { min-width: 0; }
+  .illus { position: absolute; bottom: 15mm; left: 16mm; right: 16mm; height: 50mm; display: flex; flex-direction: column; }
+  .illus svg, .illus img { width: 100%; flex: 1 1 auto; object-fit: contain; border-radius: 14px; }
+  .illus { position: absolute; }
+  .illus .illus-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.18; border-radius: 14px; }
+  .illus svg { position: relative; }
+  .illus-cap { position: relative; font-size: 8.5pt; color: #64748b; text-align: center; margin-top: 2px; }  .col { min-width: 0; }
   .col h3:first-child { margin-top: 0; }
   .col table { font-size: 8.6pt; }
   .col td, .col th { padding: 4px 6px; }
